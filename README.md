@@ -97,10 +97,13 @@ Team 7: Abhi Jindal (project manager), Bill Odiase, Daaksha Arun, Jason Nguyen, 
 
 ## My contribution
 
-This was a team project, and every member contributed to the analysis in the notebook. My contributions included:
-- Proposing exploratory questions on currency behavior, including whether laundering is more likely when a transfer converts currency (by currency pair) and how laundering rates vary by payment currency and hour of day.
-- Reviewing the notebook against the project rubric and helping revise the written sections.
-- Presenting the data, business problem and PySpark pipeline in the final presentation.
+This was a team project, and every member contributed to the analysis in the notebook. My main contributions were:
+
+- **Data pipeline:** helped configure the PySpark pipeline on our Google Cloud Dataproc cluster, including loading the 16 GB CSV with a declared schema, converting it to Parquet once (with a check that skips the conversion on later runs), building the 2,310-row daily exchange-rate lookup and broadcasting it to every worker, and building and caching the clean table (removing duplicates and adding USD amounts, hour of day and weekend flags).
+- **Question 3: Are laundering transactions more likely to involve a currency conversion?** Designed and built this analysis in PySpark and Spark SQL, comparing laundering rates for cross-currency vs. same-currency transfers and breaking cross-currency transfers down by currency pair (with a minimum transaction count per pair). This produced one of the project's key findings: none of the 2.8 million cross-currency transfers is labeled laundering, which disproved our original hypothesis and redirected the analysis toward payment format and account behavior.
+- **Question 11: Do currency and hour of day combine into higher laundering risk?** Designed and built a currency × hour analysis of laundering lift, masking cells with too few transactions so small groups don't produce unreliable rates, and visualized it as a heatmap (Chart 8, shown above). It showed the riskiest currencies are riskiest during business hours, with the UK Pound peaking around midday.
+
+I also helped revise the notebook's written sections and presented the data, business problem and PySpark pipeline in the final presentation.
 
 ## License
 
